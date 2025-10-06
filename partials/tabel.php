@@ -5,7 +5,7 @@
     </div>
     <div class="card-body table-responsive">
       <table id="alsintanTable" class="table table-bordered table-hover align-middle">
-        <thead class="table-light">
+        <thead class="table-light text-center">
           <tr>
             <th>No</th>
             <th>Kabupaten</th>
@@ -23,21 +23,25 @@
           </tr>
         </thead>
         <tbody>
-          <?php if ($result && mysqli_num_rows($result) > 0): ?>
+          <?php if (isset($error_message)): ?>
+            <tr><td colspan="13" class="text-danger text-center"><?= $error_message ?></td></tr>
+          <?php elseif (!$result || mysqli_num_rows($result) === 0): ?>
+            <tr><td colspan="13" class="text-center">Tidak ada data</td></tr>
+          <?php else: ?>
             <?php $no = 1; ?>
             <?php while ($row = mysqli_fetch_assoc($result)): ?>
               <tr>
                 <td class="text-center"><?= $no++ ?></td>
-                <td><?= htmlspecialchars($row['nama_kabupaten']) ?></td>
-                <td><?= htmlspecialchars($row['nama_kecamatan']) ?></td>
-                <td><?= htmlspecialchars($row['nama_desa']) ?></td>
+                <td><?= htmlspecialchars($row['nama_kabupaten'] ?? '-') ?></td>
+                <td><?= htmlspecialchars($row['nama_kecamatan'] ?? '-') ?></td>
+                <td><?= htmlspecialchars($row['nama_desa'] ?? '-') ?></td>
                 <td><?= htmlspecialchars($row['nama_kelompok'] ?? '-') ?></td>
-                <td><strong><?= htmlspecialchars($row['nama_alat']) ?></strong></td>
+                <td><strong><?= htmlspecialchars($row['nama_alat'] ?? '-') ?></strong></td>
                 <td><?= htmlspecialchars($row['merek'] ?? '-') ?></td>
                 <td><?= htmlspecialchars($row['jenis'] ?? '-') ?></td>
                 <td class="text-center"><span class="badge bg-primary"><?= (int)$row['jumlah'] ?></span></td>
-                <td class="text-center"><?= htmlspecialchars($row['tahun']) ?></td>
-                <td>
+                <td class="text-center"><?= htmlspecialchars($row['tahun'] ?? '-') ?></td>
+                <td class="text-center">
                   <?php if ($row['kondisi'] === "Baik"): ?>
                     <span class="badge bg-success">Baik</span>
                   <?php elseif ($row['kondisi'] === "Rusak Ringan"): ?>
@@ -63,8 +67,6 @@
                 </td>
               </tr>
             <?php endwhile; ?>
-          <?php else: ?>
-            <tr><td colspan="13" class="text-center">Tidak ada data</td></tr>
           <?php endif; ?>
         </tbody>
       </table>
